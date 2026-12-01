@@ -77,7 +77,7 @@ Google sign-in, Google Maps and email sending are optional. Without their keys, 
 | `npm run test:load -- <site>` | Load test with simulated visitors (100 users for 60 seconds by default) |
 | `npm run test:security -- <site>` | Read-only checks of security headers, cookies and CSRF protection |
 
-GitHub Actions runs the unit tests, the build and the API tests on every pull request and every push to `main`.
+GitHub Actions runs the unit, component, API and Cypress tests and the build on every pull request and every push to `main`. A second workflow visits the site every 10 minutes so the free host stays awake.
 
 ## Security
 
