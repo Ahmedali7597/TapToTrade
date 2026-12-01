@@ -77,7 +77,7 @@ Google sign-in, Google Maps and email sending are optional. Without their keys, 
 | `npm run test:load -- <site>` | Load test with simulated visitors (100 users for 60 seconds by default) |
 | `npm run test:security -- <site>` | Read-only checks of security headers, cookies and CSRF protection |
 
-GitHub Actions runs the unit tests, the build and the API tests on every pull request and every push to `main`. The latest OWASP ZAP baseline scan is in [`docs/`](docs/).
+GitHub Actions runs the unit tests, the build and the API tests on every pull request and every push to `main`.
 
 ## Security
 
@@ -103,7 +103,6 @@ server/     Express API: routes/, lib/ (logic with its unit tests), migrations/,
 shared/     Validation and data used by both the client and the server, with tests
 cypress/    End-to-end tests
 postman/    API collection for Newman
-docs/       Map styles and the OWASP ZAP report
 ```
 
 ## Contributing
