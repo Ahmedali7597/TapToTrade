@@ -1,23 +1,15 @@
-# Runs unit tests (with coverage), API integration tests against PostgreSQL, and the build for every pull request and every push to main.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
 
-# The workflow only reads the code, so its token gets read access and nothing more.
 permissions:
   contents: read
-
-# A newer push to the same branch or pull request cancels the run it replaces.
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    # Throwaway Postgres just for the API tests. The health check makes the job wait until it accepts connections.
     services:
       postgres:
         image: postgres:18
@@ -34,10 +26,20 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # npm ci installs exactly what is in package-lock.json, so CI matches local installs.
       - run: npm ci
       - run: npm run test:coverage
-      # Build before the API tests: the server fills in the built client/dist/index.html for every page it sends,
-      # and the page tests (store pages, the 404) read it.
+      - run: npx jest --selectProjects client
       - run: npm run build
       - run: npm run test:api
+      # Cypress (FE-01 to FE-08) against the built site on its own seeded database.
+      - name: Cypress
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/taptotrade
+          SESSION_SECRET: ci-only-secret
+          SEED_PASSWORD: Seed-Only-Pass-1!
+        run: |
+          psql postgres://postgres:postgres@localhost:5432/postgres -c "CREATE DATABASE taptotrade"
+          npm run migrate && npm run seed
+          node server/index.js &
+          until curl -sf http://localhost:3000/healthz; do sleep 1; done
+          npm run test:e2e
