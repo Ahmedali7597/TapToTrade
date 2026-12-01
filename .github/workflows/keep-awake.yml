@@ -1,0 +1,12 @@
+# Render's free plan sleeps after 15 idle minutes, so visit the site every 10 minutes to keep it awake.
+name: Keep awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 120 https://taptotrade.ca/healthz
