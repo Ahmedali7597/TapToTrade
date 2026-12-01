@@ -110,7 +110,7 @@ postman/    API collection for Newman
 Issues and pull requests are welcome. For anything bigger than a small fix, open an issue first so we can agree on the approach.
 
 - Branch from `main` with a short name, like `fix/trade-keyboard`.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`, using `feat`, `fix`, `docs`, `test`, `refactor`, `chore` or `ci`.
+- Keep commit messages short, lowercase and casual, like `fix binder dragging in safari`.
 - Keep each pull request to one change and link the issue it closes. In the description, say what changed, why, and how you tested it.
 - Run `npm test` and `npm run build` first, plus `npm run test:api` for API or database changes. Add or update tests for any behaviour you change.
 - Database changes go in a new numbered file in `server/migrations/` with a matching rollback in `server/migrations/down/`. Never edit a migration that has already run.
